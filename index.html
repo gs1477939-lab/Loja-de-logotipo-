@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogoFácil - Crie Logos Profissionais em Segundos</title>
+    <meta name="description" content="Crie logos profissionais grátis! Gerador de logos online com modelos modernos, com slogan e designs exclusivos. Identidade visual para sua empresa.">
+    <meta name="keywords" content="criar logo, logo gratuito, design profissional, identidade visual, logo com slogan">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Contador de Vendas -->
+    <div class="sales-counter" id="salesCounter">
+        🚀 <span id="contadorVendas">5</span> logos vendidos hoje!
+    </div>
+
+    <header>
+        <div class="container">
+            <h1>🚀 Crie Logos que AUMENTAM VENDAS em 63%</h1>
+            <p>Não é apenas um logo - é uma máquina de atrair clientes!</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Editor de Logo -->
+        <section class="editor-section">
+            <h2>🎨 Crie Seu Logo</h2>
+            
+            <div class="dica-slogan">
+                💡 <strong>Dica:</strong> Para criar logo com slogan, use: <code>Nome da Empresa | Seu Slogan Aqui</code>
+            </div>
+            
+            <div class="editor-container">
+                <div class="controls">
+                    <div class="input-group">
+                        <label for="textoLogo">Texto do Logo:</label>
+                        <input type="text" id="textoLogo" placeholder="Ex: MINHA MARCA | MEU SLOGAN" value="MINHA MARCA | SLOGAN AQUI" maxlength="40">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="corLogo">Cor do Logo:</label>
+                        <input type="color" id="corLogo" value="#2D5BFF">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="fonteLogo">Fonte:</label>
+                        <select id="fonteLogo">
+                            <option value="Arial, sans-serif">Arial</option>
+                            <option value="'Helvetica Neue', Helvetica, sans-serif">Helvetica</option>
+                            <option value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">Segoe UI</option>
+                            <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                            <option value="'Courier New', Courier, monospace">Courier New</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="estiloLogo">Estilo do Logo:</label>
+                        <select id="estiloLogo">
+                            <option value="simples">Simples</option>
+                            <option value="moderno">Moderno</option>
+                            <option value="elegante">Elegante</option>
+                            <option value="logoname">Com Slogan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="preview-container">
+                    <div class="canvas-wrapper">
+                        <canvas id="logoCanvas" width="400" height="200"></canvas>
+                    </div>
+                    
+                    <div class="mockups">
+                        <h4>📱 Visualize em:</h4>
+                        <div class="mockup-buttons">
+                            <button onclick="gerarMockup('camiseta')">👕 Camiseta</button>
+                            <button onclick="gerarMockup('caneca')">☕ Caneca</button>
+                            <button onclick="gerarMockup('cartao')">📇 Cartão</button>
+                        </div>
+                    </div>
+                    
+                    <div class="actions">
+                        <button id="btnDownload" class="btn-primary">📥 Download Grátis</button>
+                        <button id="btnPremium" class="btn-secondary">💎 Versão Premium (R$ 15)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upsell Oferta Especial -->
+        <div class="upsell-popup" id="upsellPopup" style="display: none;">
+            <div class="upsell-content">
+                <h3>🎁 OFERTA ESPECIAL!</h3>
+                <p>Por apenas <strong>R$ 47</strong> você leva:</p>
+                <ul>
+                    <li>✅ Logo em alta resolução</li>
+                    <li>✅ 5 mockups profissionais</li>
+                    <li>✅ Cartão de visita digital</li>
+                    <li>✅ Garantia de 7 dias</li>
+                </ul>
+                <div class="upsell-actions">
+                    <button class="btn-primary" onclick="comprarUpsell()">💎 Quero Aproveitar!</button>
+                    <button class="btn-secondary" onclick="fecharUpsell()">✖️ Não, obrigado</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recomendações -->
+        <div class="recommendation">
+            <h3>💡 Clientes que criaram logo também compraram:</h3>
+            <div class="upsell-grid">
+                <div class="upsell-item">
+                    <h4>🎨 Pacote Redes Sociais</h4>
+                    <p class="price">R$ 97</p>
+                    <button onclick="abrirWhatsApp('Quero o Pacote Redes Sociais - R$97')">Adicionar</button>
+                </div>
+                <div class="upsell-item">
+                    <h4>📱 Cartão Digital</h4>
+                    <p class="price">R$ 47</p>
+                    <button onclick="abrirWhatsApp('Quero Cartão Digital - R$47')">Adicionar</button>
+                </div>
+                <div class="upsell-item">
+                    <h4>🖼️ Mockups Profissionais</h4>
+                    <p class="price">R$ 67</p>
+                    <button onclick="abrirWhatsApp('Quero Mockups - R$67')">Adicionar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Serviços Profissionais -->
+        <section class="services-section">
+            <h2>🎯 Serviços Profissionais</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>🎨 Logo Básico</h3>
+                    <p class="price">R$ 97</p>
+                    <ul>
+                        <li>1 conceito original</li>
+                        <li>2 revisões</li>
+                        <li>Arquivos PNG/JPG</li>
+                        <li>Entrega em 24h</li>
+                    </ul>
+                    <button class="btn-whatsapp" onclick="abrirWhatsApp('Logo Básico - R$97')">💬 Pedir pelo WhatsApp</button>
+                </div>
+
+                <div class="service-card featured">
+                    <h3>📅 PACOTE MENSAL</h3>
+                    <p class="price">R$ 297/mês</p>
+                    <ul>
+                        <li>4 logos por mês</li>
+                        <li>10 thumbnails YouTube</li>
+                        <li>20 posts Instagram</li>
+                        <li>Suporte prioritário</li>
+                        <li>Revisões ilimitadas</li>
+                    </ul>
+                    <button class="btn-whatsapp" onclick="abrirWhatsApp('Quero Assinar Pacote Mensal - R$297/mês')">💬 Quero Assinar!</button>
+                </div>
+
+                <div class="service-card">
+                    <h3>📱 Identidade Visual</h3>
+                    <p class="price">R$ 397</p>
+                    <ul>
+                        <li>Logo + cartão visita</li>
+                        <li>Arte para redes sociais</li>
+                        <li>Manual de aplicação</li>
+                        <li>5 arquivos editáveis</li>
+                    </ul>
+                    <button class="btn-whatsapp" onclick="abrirWhatsApp('Identidade Visual - R$397')">💬 Pedir pelo WhatsApp</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pacotes Especiais -->
+        <section class="special-packages">
+            <h2>💼 Pacotes Especiais</h2>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <h4>🎨 PACOTE STARTUP</h4>
+                    <p class="price">R$ 497</p>
+                    <ul>
+                        <li>Logo + identidade visual</li>
+                        <li>Site one-page básico</li>
+                        <li>Artes para redes sociais</li>
+                        <li>Email profissional</li>
+                    </ul>
+                    <button class="btn-whatsapp" onclick="abrirWhatsApp('Quero Pacote Startup - R$497')">💬 Quero Este</button>
+                </div>
+                
+                <div class="package-card featured">
+                    <h4>📱 PACOTE INFLUENCER</h4>
+                    <p class="price">R$ 297</p>
+                    <ul>
+                        <li>Logo personalizado</li>
+                        <li>Pack de 10 thumbnails</li>
+                        <li>Arte para capa</li>
+                        <li>Marca d'água personalizada</li>
+                    </ul>
+                    <button class="btn-whatsapp" onclick="abrirWhatsApp('Quero Pacote Influencer - R$297')">💬 Quero Este</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Depoimentos -->
+        <section class="testimonials-section">
+            <h2>💬 O que nossos clientes dizem</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>"O logo que criei aqui aumentou minhas vendas em 40%! Os clientes agora me reconhecem na rua!"</p>
+                    <div class="client-info">
+                        <strong>João Silva</strong>
+                        <span>Café São Jorge</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Fiz meu logo em 5 minutos e já usei no meu Instagram. Em uma semana ganhei 200 seguidores novos!"</p>
+                    <div class="client-info">
+                        <strong>Maria Santos</strong>
+                        <span>Moda Feminina</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Contratei o pacote mensal e agora tenho arte nova toda semana pro meu canal do YouTube. Valeu cada centavo!"</p>
+                    <div class="client-info">
+                        <strong>Carlos Lima</strong>
+                        <span>Criador de Conteúdo</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Afiliados -->
+        <section class="affiliate-section">
+            <h2>🤝 Programa de Afiliados</h2>
+            <div class="affiliate-content">
+                <p><strong>Ganhe 30% de comissão por cada venda indicada!</strong></p>
+                <p>Indique clientes para nosso site e receba comissão automaticamente.</p>
+                <div class="affiliate-benefits">
+                    <div class="benefit">💰 Comissão de 30%</div>
+                    <div class="benefit">📊 Painel de acompanhamento</div>
+                    <div class="benefit">💳 Pagamento semanal</div>
+                    <div class="benefit">🆓 Material de divulgação</div>
+                </div>
+                <button class="btn-whatsapp" onclick="abrirWhatsApp('Quero ser afiliado - Programa de Comissão')">💸 Quero Ganhar Comissão</button>
+            </div>
+        </section>
+
+        <!-- Portfólio -->
+        <section class="portfolio-section">
+            <h2>📂 Nossos Trabalhos</h2>
+            <div class="portfolio-filter">
+                <button class="filter-btn active" onclick="filtrarPortfolio('todos')">Todos</button>
+                <button class="filter-btn" onclick="filtrarPortfolio('cafeteria')">Cafeterias</button>
+                <button class="filter-btn" onclick="filtrarPortfolio('loja')">Lojas</button>
+                <button class="filter-btn" onclick="filtrarPortfolio('servico')">Serviços</button>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-category="cafeteria">
+                    <div class="logo-example" style="background: #2D5BFF; color: white;">CAFÉ SÃO JORGE</div>
+                </div>
+                <div class="portfolio-item" data-category="loja">
+                    <div class="logo-example" style="background: #FF6B35; color: white;">BELLA MODA</div>
+                </div>
+                <div class="portfolio-item" data-category="servico">
+                    <div class="logo-example" style="background: #00C897; color: white;">TECH SOLUTIONS</div>
+                </div>
+                <div class="portfolio-item" data-category="cafeteria">
+                    <div class="logo-example" style="background: #8B5FBF; color: white;">DOCES DA VOVÓ</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>💡 <strong>Dica do Expert:</strong> Use nosso gerador grátis para testar ideias, ou peça um serviço profissional para resultados perfeitos!</p>
+            <div class="contact-info">
+                <p>📧 Contato: <span id="emailContato">seuemail@provedor.com</span></p>
+                <p>📱 WhatsApp: <span id="whatsappNumero">(75) 98708-1502</span></p>
+            </div>
+            <div class="footer-links">
+                <a href="#" onclick="abrirWhatsApp('Suporte - Preciso de ajuda')">🆘 Suporte</a>
+                <a href="#" onclick="abrirWhatsApp('Parceria - Quero fechar parceria')">🤝 Parcerias</a>
+                <a href="#" onclick="abrirWhatsApp('Dúvida - Tenho uma pergunta')">❓ Dúvidas</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+  </html>
